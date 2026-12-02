@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0a1a">
+<link rel="icon" type="image/png" href="./favicon.png">
 <title>SIYA AI – Official Website | Personal AI Assistant</title>
 <meta name="description" content="SIYA AI is a personal AI assistant project by Shravan Ghogare (Shravan SG), with voice conversation through Gemini Live, local memory and a desktop companion. Windows Beta available.">
 <link rel="canonical" href="https://shravanssg.github.io/Siya-AI/">
@@ -566,13 +567,13 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 $$('.card').forEach(c=>io2.observe(c));
 
 /* tab title + favicon when the visitor leaves the tab */
-const T0=document.title,MS=['🔺 Come back…','SIYA is waiting 👀','Hello Siya? 💜'],canIcon=!document.querySelector('link[rel~="icon"]');
-let ilink,fcv,fctx,iv,ti=0;
-if(canIcon){fcv=document.createElement('canvas');fcv.width=fcv.height=64;fctx=fcv.getContext('2d');ilink=document.createElement('link');ilink.rel='icon';ilink.type='image/png';document.head.appendChild(ilink)}
+const T0=document.title,MS=['🔺 Come back…','SIYA is waiting 👀','Hello Siya? 💜'],ilink=document.querySelector('link[rel~="icon"]'),staticIcon=ilink&&ilink.getAttribute('href'),canIcon=!!ilink;
+let fcv,fctx,iv,ti=0;
+if(canIcon){fcv=document.createElement('canvas');fcv.width=fcv.height=64;fctx=fcv.getContext('2d')}
 const icon=a=>{if(!canIcon||!fctx)return;const f=fctx;f.clearRect(0,0,64,64);f.fillStyle='#0e0a1a';f.beginPath();if(f.roundRect)f.roundRect(0,0,64,64,15);else f.rect(0,0,64,64);f.fill();
 f.beginPath();f.moveTo(32,13);f.lineTo(53,49);f.lineTo(11,49);f.closePath();if(a){f.fillStyle='#9b5cff';f.fill()}f.lineWidth=4.5;f.lineJoin='round';f.strokeStyle='#cdb4ff';f.stroke();
 if(a){f.beginPath();f.arc(51,13,9,0,6.283);f.fillStyle='#ff4d8d';f.fill();f.lineWidth=3;f.strokeStyle='#0e0a1a';f.stroke()}
-ilink.href=fcv.toDataURL('image/png')};
+ilink.href=a?fcv.toDataURL('image/png'):staticIcon};
 icon(false);
 const away=()=>{clearInterval(iv);if(rm){document.title=MS[0];return}ti=0;const t=()=>{document.title=MS[ti%MS.length];icon(ti%2===0);ti++};t();iv=setInterval(t,1600)};
 const back=()=>{clearInterval(iv);icon(false);if(document.title!==T0){document.title='Welcome back 💜';setTimeout(()=>{if(!document.hidden)document.title=T0},1800)}};
